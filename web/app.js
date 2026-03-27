@@ -11,6 +11,8 @@ const state = {
   rate: 1,
 };
 
+const STORAGE_KEY = "listen-web-library-v1";
+
 const elements = {
   fileInput: document.querySelector("#file-input"),
   demoButton: document.querySelector("#demo-button"),
@@ -37,6 +39,7 @@ const elements = {
 boot();
 
 async function boot() {
+  restoreLibrary();
   await ensureSpeechVoices();
   bindEvents();
   render();
@@ -59,6 +62,7 @@ function bindEvents() {
     state.documents = [];
     state.activeDocumentId = null;
     state.currentChunkIndex = 0;
+    persistLibrary();
     render();
   });
 
@@ -135,6 +139,7 @@ async function importFile(file) {
     state.documents.unshift(documentRecord);
     state.activeDocumentId = documentRecord.id;
     state.currentChunkIndex = 0;
+    persistLibrary();
     updateStatus("文档已准备好");
     render();
   } catch (error) {
@@ -172,7 +177,7 @@ async function parseDocx(file) {
 }
 
 function normalizeText(input) {
-  const unified = input.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const unified = removeInlinePageArtifacts(input.replace(/\r\n/g, "\n").replace(/\r/g, "\n"));
   const lines = unified.split("\n").map((line) => line.trim());
   const frequencyMap = new Map();
 
@@ -185,6 +190,7 @@ function normalizeText(input) {
     if (!line) return true;
     if (/^\d{1,4}$/.test(line)) return false;
     if (/[.·•]{4,}/.test(line)) return false;
+    if (isLikelyPageFooter(line)) return false;
     if ((frequencyMap.get(line) || 0) >= 3 && line.length <= 60) return false;
     return true;
   });
@@ -248,6 +254,45 @@ function isHeading(line) {
   return /^(第[一二三四五六七八九十百0-9]+[章节部分篇]|(\d+(\.\d+){0,2})\s)/.test(line) || (line.length <= 18 && !line.includes(" "));
 }
 
+function isLikelyPageFooter(line) {
+  const compact = line.replace(/\s+/g, " ").trim();
+
+  if (/^第\s*[A-Za-z0-9\-]+页$/.test(compact)) return true;
+  if (/[-_]\s*第\s*[A-Za-z0-9\-]+页$/.test(compact)) return true;
+  if (/第\s*[IVXLCDM0-9A-Za-z\-]+页$/.test(compact) && compact.length <= 80) return true;
+
+  if (
+    /(文集|全集|辑|册|卷)/.test(compact) &&
+    /第\s*[IVXLCDM0-9A-Za-z\-]+页$/.test(compact)
+  ) {
+    return true;
+  }
+
+  if (
+    /第\s*[一二三四五六七八九十百0-9]+\s*(辑|册|卷)/.test(compact) &&
+    /第\s*[IVXLCDM0-9A-Za-z\-]+页$/.test(compact)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function removeInlinePageArtifacts(text) {
+  const patterns = [
+    /[^\n]{0,60}第\s*[IVXLCDM0-9A-Za-z]+(?:-[IVXLCDM0-9A-Za-z]+){0,4}\s*页/g,
+    /[^\n]{0,80}(?:文集|全集)[^\n]{0,40}第\s*[一二三四五六七八九十百0-9]+\s*(?:辑|册|卷)[^\n]{0,20}第\s*[IVXLCDM0-9A-Za-z]+(?:-[IVXLCDM0-9A-Za-z]+){0,4}\s*页/g,
+    /[^\n]{0,80}[-_]\s*第\s*[IVXLCDM0-9A-Za-z]+(?:-[IVXLCDM0-9A-Za-z]+){0,4}\s*页/g,
+  ];
+
+  let cleaned = text;
+  for (const pattern of patterns) {
+    cleaned = cleaned.replace(pattern, "\n");
+  }
+
+  return cleaned;
+}
+
 function estimateDuration(text) {
   return Math.max(10, Math.round(text.length / 5.5));
 }
@@ -260,6 +305,7 @@ function selectDocument(documentId) {
   stopSpeech();
   state.activeDocumentId = documentId;
   state.currentChunkIndex = 0;
+  persistLibrary();
   render();
 }
 
@@ -488,10 +534,15 @@ function renderReader(chunk, isSpeaking, activeRange = null) {
 }
 
 function populateVoiceSelect() {
-  const voices = speechSynthesis
+  const rankedVoices = speechSynthesis
     .getVoices()
     .filter((voice) => voice.lang.startsWith("zh") || voice.lang.startsWith("en"))
+    .filter((voice) => !/tingting|婷婷/i.test(`${voice.name} ${voice.voiceURI}`))
     .sort((left, right) => scoreVoice(right) - scoreVoice(left));
+
+  const chineseVoices = rankedVoices.filter((voice) => voice.lang.startsWith("zh"));
+  const englishVoice = rankedVoices.find((voice) => voice.lang.startsWith("en"));
+  const voices = englishVoice ? [...chineseVoices, englishVoice] : chineseVoices;
 
   if (!voices.length) {
     elements.voiceSelect.innerHTML = `<option value="">系统默认</option>`;
@@ -584,6 +635,7 @@ Listen Web 是一个把文档转成声音体验的原型。用户上传 PDF 或 
   state.documents = [doc, ...state.documents];
   state.activeDocumentId = doc.id;
   state.currentChunkIndex = 0;
+  persistLibrary();
   updateStatus("演示内容已加载");
   render();
 }
@@ -631,6 +683,7 @@ function startFromChunk(chunkIndex) {
   if (!doc) return;
 
   state.currentChunkIndex = Math.max(0, Math.min(chunkIndex, doc.chunks.length - 1));
+  persistLibrary();
   restartIfNeeded();
   render();
 }
@@ -784,7 +837,10 @@ function scoreVoice(voice) {
 }
 
 function voiceDisplayName(voice) {
-  return scoreVoice(voice) >= 30 ? `${voice.name} · 推荐` : voice.name;
+  const score = scoreVoice(voice);
+  const languageLabel = voice.lang.startsWith("zh") ? "中文" : "英文";
+  if (score >= 30) return `${voice.name} · ${languageLabel} · 更自然`;
+  return `${voice.name} · ${languageLabel}`;
 }
 
 function escapeHtml(value) {
@@ -794,4 +850,33 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function persistLibrary() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        documents: state.documents,
+        activeDocumentId: state.activeDocumentId,
+        currentChunkIndex: state.currentChunkIndex,
+      })
+    );
+  } catch (error) {
+    console.warn("Failed to persist library", error);
+  }
+}
+
+function restoreLibrary() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    const payload = JSON.parse(raw);
+    state.documents = Array.isArray(payload.documents) ? payload.documents : [];
+    state.activeDocumentId = payload.activeDocumentId || state.documents[0]?.id || null;
+    state.currentChunkIndex = Number.isInteger(payload.currentChunkIndex) ? payload.currentChunkIndex : 0;
+  } catch (error) {
+    console.warn("Failed to restore library", error);
+  }
 }
