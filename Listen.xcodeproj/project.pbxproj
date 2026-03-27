@@ -1,0 +1,382 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000000000000000000001 /* ListenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000101 /* ListenApp.swift */; };
+		AA0000000000000000000002 /* DocumentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000102 /* DocumentModels.swift */; };
+		AA0000000000000000000003 /* TextNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000103 /* TextNormalizer.swift */; };
+		AA0000000000000000000004 /* ChunkBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000104 /* ChunkBuilder.swift */; };
+		AA0000000000000000000005 /* DocumentLibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000105 /* DocumentLibraryStore.swift */; };
+		AA0000000000000000000006 /* DocumentImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000106 /* DocumentImportService.swift */; };
+		AA0000000000000000000007 /* PDFTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000107 /* PDFTextExtractor.swift */; };
+		AA0000000000000000000008 /* PDFOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000108 /* PDFOCRService.swift */; };
+		AA0000000000000000000009 /* DOCXTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000109 /* DOCXTextExtractor.swift */; };
+		AA000000000000000000000A /* DocumentProcessingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010A /* DocumentProcessingService.swift */; };
+		AA000000000000000000000B /* SpeechPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* SpeechPlaybackService.swift */; };
+		AA000000000000000000000C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010C /* AppModel.swift */; };
+		AA000000000000000000000D /* DocumentRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010D /* DocumentRowView.swift */; };
+		AA000000000000000000000E /* MetricCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010E /* MetricCardView.swift */; };
+		AA000000000000000000000F /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010F /* LibraryView.swift */; };
+		AA0000000000000000000010 /* DocumentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000110 /* DocumentDetailView.swift */; };
+		AA0000000000000000000011 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000111 /* PlayerView.swift */; };
+		AA0000000000000000000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000112 /* Assets.xcassets */; };
+		AA0000000000000000000013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000113 /* Preview Assets.xcassets */; };
+		AA0000000000000000000014 /* MiniPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000115 /* MiniPlayerBar.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA00000000000000000000F0 /* Listen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Listen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000101 /* ListenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000102 /* DocumentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentModels.swift; sourceTree = "<group>"; };
+		AA0000000000000000000103 /* TextNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextNormalizer.swift; sourceTree = "<group>"; };
+		AA0000000000000000000104 /* ChunkBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChunkBuilder.swift; sourceTree = "<group>"; };
+		AA0000000000000000000105 /* DocumentLibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentLibraryStore.swift; sourceTree = "<group>"; };
+		AA0000000000000000000106 /* DocumentImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentImportService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000107 /* PDFTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextExtractor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000108 /* PDFOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFOCRService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000109 /* DOCXTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DOCXTextExtractor.swift; sourceTree = "<group>"; };
+		AA000000000000000000010A /* DocumentProcessingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentProcessingService.swift; sourceTree = "<group>"; };
+		AA000000000000000000010B /* SpeechPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPlaybackService.swift; sourceTree = "<group>"; };
+		AA000000000000000000010C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		AA000000000000000000010D /* DocumentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentRowView.swift; sourceTree = "<group>"; };
+		AA000000000000000000010E /* MetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCardView.swift; sourceTree = "<group>"; };
+		AA000000000000000000010F /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000110 /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000111 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000112 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA0000000000000000000113 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		AA0000000000000000000114 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000115 /* MiniPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerBar.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA00000000000000000000A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA00000000000000000000A0 = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000A1 /* Listen */,
+				AA00000000000000000000A9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000A1 /* Listen */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000AA /* App */,
+				AA00000000000000000000AB /* Models */,
+				AA00000000000000000000AC /* Services */,
+				AA00000000000000000000AD /* ViewModels */,
+				AA00000000000000000000AE /* Views */,
+				AA00000000000000000000AF /* Utilities */,
+				AA00000000000000000000B0 /* Resources */,
+			);
+			path = Listen;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000A9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000F0 /* Listen.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000101 /* ListenApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000102 /* DocumentModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000105 /* DocumentLibraryStore.swift */,
+				AA0000000000000000000106 /* DocumentImportService.swift */,
+				AA0000000000000000000107 /* PDFTextExtractor.swift */,
+				AA0000000000000000000108 /* PDFOCRService.swift */,
+				AA0000000000000000000109 /* DOCXTextExtractor.swift */,
+				AA000000000000000000010A /* DocumentProcessingService.swift */,
+				AA000000000000000000010B /* SpeechPlaybackService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000010C /* AppModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000B1 /* Components */,
+				AA00000000000000000000B2 /* Screens */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000AF /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000103 /* TextNormalizer.swift */,
+				AA0000000000000000000104 /* ChunkBuilder.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000B0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000112 /* Assets.xcassets */,
+				AA00000000000000000000B3 /* Preview Content */,
+				AA0000000000000000000114 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000B1 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000010D /* DocumentRowView.swift */,
+				AA000000000000000000010E /* MetricCardView.swift */,
+				AA0000000000000000000115 /* MiniPlayerBar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000B2 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000010F /* LibraryView.swift */,
+				AA0000000000000000000110 /* DocumentDetailView.swift */,
+				AA0000000000000000000111 /* PlayerView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000B3 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000113 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA00000000000000000000A3 /* Listen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000A8 /* Build configuration list for PBXNativeTarget "Listen" */;
+			buildPhases = (
+				AA00000000000000000000A4 /* Sources */,
+				AA00000000000000000000A2 /* Frameworks */,
+				AA00000000000000000000A5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Listen;
+			productName = Listen;
+			productReference = AA00000000000000000000F0 /* Listen.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000099 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AA00000000000000000000A3 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = AA000000000000000000009A /* Build configuration list for PBXProject "Listen" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA00000000000000000000A0;
+			productRefGroup = AA00000000000000000000A9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA00000000000000000000A3 /* Listen */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA00000000000000000000A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000012 /* Assets.xcassets in Resources */,
+				AA0000000000000000000013 /* Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA00000000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000001 /* ListenApp.swift in Sources */,
+				AA0000000000000000000002 /* DocumentModels.swift in Sources */,
+				AA0000000000000000000003 /* TextNormalizer.swift in Sources */,
+				AA0000000000000000000004 /* ChunkBuilder.swift in Sources */,
+				AA0000000000000000000005 /* DocumentLibraryStore.swift in Sources */,
+				AA0000000000000000000006 /* DocumentImportService.swift in Sources */,
+				AA0000000000000000000007 /* PDFTextExtractor.swift in Sources */,
+				AA0000000000000000000008 /* PDFOCRService.swift in Sources */,
+				AA0000000000000000000009 /* DOCXTextExtractor.swift in Sources */,
+				AA000000000000000000000A /* DocumentProcessingService.swift in Sources */,
+				AA000000000000000000000B /* SpeechPlaybackService.swift in Sources */,
+				AA000000000000000000000C /* AppModel.swift in Sources */,
+				AA000000000000000000000D /* DocumentRowView.swift in Sources */,
+				AA000000000000000000000E /* MetricCardView.swift in Sources */,
+				AA0000000000000000000014 /* MiniPlayerBar.swift in Sources */,
+				AA000000000000000000000F /* LibraryView.swift in Sources */,
+				AA0000000000000000000010 /* DocumentDetailView.swift in Sources */,
+				AA0000000000000000000011 /* PlayerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA00000000000000000000C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Listen/Resources/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Listen/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Listen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Listen/Resources/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Listen/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Listen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AA00000000000000000000C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA000000000000000000009A /* Build configuration list for PBXProject "Listen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000C3 /* Debug */,
+				AA00000000000000000000C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000A8 /* Build configuration list for PBXNativeTarget "Listen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000C1 /* Debug */,
+				AA00000000000000000000C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000099 /* Project object */;
+}

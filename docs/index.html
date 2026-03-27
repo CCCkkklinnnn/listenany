@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listen Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Document to Audio</p>
+          <h1>把 PDF / Word 变成可听内容</h1>
+          <p class="hero-text">
+            上传文档，浏览器提取文字，再用系统语音直接朗读。先用网页版把核心体验跑通，后面我们再往 iPhone App 迁移。
+          </p>
+          <div class="hero-actions">
+            <label class="primary-upload">
+              <input id="file-input" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+              <span>选择 PDF / DOCX</span>
+            </label>
+            <button id="demo-button" class="ghost-button" type="button">加载演示内容</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="stat-card">
+            <span class="stat-label">当前状态</span>
+            <strong id="status-text">等待导入</strong>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-label">文档类型</span>
+              <strong id="file-type">-</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">段落数量</span>
+              <strong id="chunk-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">预估时长</span>
+              <strong id="duration-text">0 分钟</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">播放进度</span>
+              <strong id="progress-text">0 / 0</strong>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel library-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Library</p>
+              <h2>文档列表</h2>
+            </div>
+            <button id="clear-button" class="text-button" type="button">清空当前</button>
+          </div>
+          <div id="document-list" class="document-list">
+            <div class="empty-card">
+              <p>还没有导入文档。</p>
+              <span>你可以选择本地 PDF / DOCX，或者先加载演示内容体验播放。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reader-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Reader</p>
+              <h2 id="document-title">未选择文档</h2>
+            </div>
+            <div class="voice-controls">
+              <label>
+                <span>语速</span>
+                <select id="rate-select">
+                  <option value="0.8">0.8x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.2">1.2x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="1.8">1.8x</option>
+                </select>
+              </label>
+              <label>
+                <span>声音</span>
+                <select id="voice-select"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="player-strip">
+            <button id="previous-button" class="icon-button" type="button" aria-label="上一段">⟵</button>
+            <button id="play-button" class="play-button" type="button">开始朗读</button>
+            <button id="next-button" class="icon-button" type="button" aria-label="下一段">⟶</button>
+          </div>
+
+          <div class="scrubber">
+            <input id="chunk-slider" type="range" min="0" max="0" value="0" />
+            <div class="scrubber-labels">
+              <span id="current-position">第 0 段</span>
+              <span id="current-heading">等待内容</span>
+            </div>
+          </div>
+
+          <article id="reader-output" class="reader-output">
+            <div class="empty-reading">
+              <h3>先导入一个文档</h3>
+              <p>网页版会尝试提取文档正文，然后通过浏览器自带语音朗读。</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel outline-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Outline</p>
+              <h2>目录与分段</h2>
+            </div>
+          </div>
+          <div id="outline-list" class="outline-list">
+            <div class="empty-card">
+              <p>导入文档后，这里会显示识别出的目录和段落。</p>
+              <span>你可以从任意标题或段落开始朗读。</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
